@@ -1,0 +1,24 @@
+total occurrences=3411
+unique=2838
+paths=1
+text=2837
+  88 とじる  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+  15 はい  [_next/static/chunks/1853-935c6ff7012ccedf.js,_next/static/chunks/343-bf8d6e40ce02aa7c.js]
+  13 やめる  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+  12 いいえ  [_next/static/chunks/1853-935c6ff7012ccedf.js]
+  12 あと  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+  11 なし  [_next/static/chunks/1853-935c6ff7012ccedf.js,_next/static/chunks/343-bf8d6e40ce02aa7c.js]
+  11 ・  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/7953-cfb66bd9e8029c19.js]
+   8 タップして閉じる  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   7 ポケットファンタジー  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,index.html]
+   7 スキル  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   7 はずす  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   7 を  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   6 の  [_next/static/chunks/1853-935c6ff7012ccedf.js,_next/static/chunks/7953-cfb66bd9e8029c19.js]
+   6 買う  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   6 ギルド  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   6 ランク  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   6 砕く  [_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   5 釣り  [_next/static/chunks/1853-935c6ff7012ccedf.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   5 その他  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]
+   5 お知らせ  [_next/static/chunks/343-bf8d6e40ce02aa7c.js,_next/static/chunks/app/page-eb6f82dcf785451e.js]

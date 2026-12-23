@@ -1,0 +1,54 @@
+{
+ "url": "https://pokefan.app/",
+ "screens": 21,
+ "residual": [],
+ "residual_count": 0,
+ "pageerrors": [],
+ "console_errors": [
+  "Failed to load resource: net::ERR_CONNECTION_RESET",
+  "Failed to load resource: net::ERR_CONNECTION_RESET",
+  "Failed to load resource: net::ERR_CONNECTION_RESET",
+  "Failed to load resource: net::ERR_CONNECTION_RESET"
+ ],
+ "failed_requests": [
+  "https://t.co/1/i/adsct?bci=4&dv=Asia%2FShanghai%26ja-JP%26Google%20Inc.%26Win32%26255%26460%26820%2632%2624%26460%26820%2610%26na%261&eci=3&event=%7B%7D&event_id=1d0220b2-a652-48f2-9638-7bba72aa8452&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=daca74b7-7e55-4919-88e2-f32cd0244fa6&tw_ch_fvl=Microsoft%20Edge%2F159.0.4402.72%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.113&tw_ch_pv=10.0&tw_document_href=https%3A%2F%2Fpokefan.app%2F&tw_engaged_ms=1&tw_iframe_status=0&tw_pid_src=1&tw_session_count=1&tw_session_id=1797961899324-562773154&tw_session_start=1&twpid=tw.1797961899324.566342875747512009&txn_id=qmxo5&type=javascript&version=2.4.15 :: net::ERR_CONNECTION_RESET",
+  "https://analytics.twitter.com/1/i/adsct?bci=4&dv=Asia%2FShanghai%26ja-JP%26Google%20Inc.%26Win32%26255%26460%26820%2632%2624%26460%26820%2610%26na%261&eci=3&event=%7B%7D&event_id=1d0220b2-a652-48f2-9638-7bba72aa8452&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=daca74b7-7e55-4919-88e2-f32cd0244fa6&tw_ch_fvl=Microsoft%20Edge%2F159.0.4402.72%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.113&tw_ch_pv=10.0&tw_document_href=https%3A%2F%2Fpokefan.app%2F&tw_engaged_ms=1&tw_iframe_status=0&tw_pid_src=1&tw_session_count=1&tw_session_id=1797961899324-562773154&tw_session_start=1&twpid=tw.1797961899324.566342875747512009&txn_id=qmxo5&type=javascript&version=2.4.15 :: net::ERR_CONNECTION_RESET",
+  "https://analytics.twitter.com/i/adsct?bci=4&cv=100%261&dv=Asia%2FShanghai%26ja-JP%26Google%20Inc.%26Win32%26255%26460%26820%2632%2624%26460%26820%2610%26na%261&eci=2&event_id=7637a86a-ad09-4bee-bd3f-97bb1d897ff0&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=daca74b7-7e55-4919-88e2-f32cd0244fa6&tw_ch_fvl=Microsoft%20Edge%2F159.0.4402.72%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.113&tw_ch_pv=10.0&tw_document_href=https%3A%2F%2Fpokefan.app%2F&tw_engaged_ms=10002&tw_iframe_status=0&tw_pid_src=1&tw_session_count=1&tw_session_id=1797961899324-562773154&twpid=tw.1797961899324.566342875747512009&txn_id=qmxo5&type=javascript&version=2.4.15 :: net::ERR_CONNECTION_RESET",
+  "https://t.co/i/adsct?bci=4&cv=100%261&dv=Asia%2FShanghai%26ja-JP%26Google%20Inc.%26Win32%26255%26460%26820%2632%2624%26460%26820%2610%26na%261&eci=2&event_id=7637a86a-ad09-4bee-bd3f-97bb1d897ff0&events=%5B%5B%22auto_long_site_dwell%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=daca74b7-7e55-4919-88e2-f32cd0244fa6&tw_ch_fvl=Microsoft%20Edge%2F159.0.4402.72%2CNot%2FA)Brand%2F8.0.0.0%2CChromium%2F159.0.8154.113&tw_ch_pv=10.0&tw_document_href=https%3A%2F%2Fpokefan.app%2F&tw_engaged_ms=10002&tw_iframe_status=0&tw_pid_src=1&tw_session_count=1&tw_session_id=1797961899324-562773154&twpid=tw.1797961899324.566342875747512009&txn_id=qmxo5&type=javascript&version=2.4.15 :: net::ERR_CONNECTION_RESET"
+ ],
+ "screenshots": [
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\01_entry.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\02_click_立即免费开始.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\03_click_登录.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\04_click_口袋幻想是什么_.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\05_click_放大.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\06_click_白.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\07_click_黄.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\08_click_褐.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\09_click_黑.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\10_click_平直眼.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\11_click_锐利眼.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\12_click_大眼.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\13_click_圆睫毛.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\14_click_棕.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\15_click_普通.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\16_click_粗眉.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\17_click_细眉.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\18_click_弓形.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\19_click_无.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\20_click_短发.png",
+  "D:\\自制产物\\Pokefan 汉化\\report\\screenshots\\21_click_波波头.png"
+ ],
+ "roundtrip": {
+  "lang_initial": "zh",
+  "title_zh": "口袋幻想",
+  "html_lang_zh": "zh-CN",
+  "title_ja": "ポケットファンタジー",
+  "html_lang_ja": "ja",
+  "ja_has_kana": true,
+  "title_back": "口袋幻想",
+  "roundtrip_ok": true,
+  "version": "1.1.3",
+  "dictSize": 3227
+ }
+}

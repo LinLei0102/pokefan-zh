@@ -1,0 +1,6 @@
+site/
+report/screenshots/
+node_modules/
+.workbuddy/
+*.log
+__pycache__/
