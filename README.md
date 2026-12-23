@@ -13,11 +13,16 @@
 - 词典：`dict/zh.json`（3,227 条，MD5 `0bb62afa2ea10459eed4f99584d52224`）
 - 术语表：`glossary.md`；方案：`docs/汉化方案.md`；验收：`report/acceptance.md`
 
+## 发布与安装地址
+
+- **脚本猫商店**：https://scriptcat.org/script-show-page/9814 （脚本 ID `9814`，当前 v1.1.3）
+- **GitHub 仓库**：https://github.com/LinLei0102/pokefan-zh
+- **免商店 raw 直装**：https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js
+
 ## 安装
 
-1. 浏览器安装油猴 / 脚本猫（Tampermonkey / ScriptCat）。
-2. 新建脚本，把 `pokefan-zh.user.js` 全文粘贴覆盖后保存。
-3. 打开 https://pokefan.app/ ，硬刷新 `Ctrl+Shift+R`。
+1. 浏览器安装脚本猫（ScriptCat）或 Tampermonkey，打开上方脚本猫商店页点「安装」；或用 raw 直装链接；也可新建脚本把 `pokefan-zh.user.js` 全文粘贴覆盖后保存。
+2. 打开 https://pokefan.app/ ，硬刷新 `Ctrl+Shift+R`。
 4. 控制台自检：`__pokefanZH.version`、`__pokefanZH.dictSize`、`__pokefanZH.lang`、`__pokefanZH.translate('とじる')`。
 5. 升级时**必须覆盖脚本全文再保存 + 硬刷新**，只刷新页面仍会跑旧版本；同时确认没有留下旧版脚本副本同时启用。
 6. 建议对 `pokefan.app` 关闭「沉浸式翻译」等同类翻译扩展，避免两层翻译互相覆盖文本节点。
@@ -44,7 +49,14 @@ node --check pokefan-zh.user.js   # 语法检查
 node tools/static_check.js        # 同源静态语料校验（直接加载成品脚本）
 node tools/crawl.mjs              # 真浏览器爬屏残留扫描 + 截图
 node tools/ab_check.mjs           # 日文模式逐字还原 + 切语言交互回归
+node tools/scriptcat-sync.mjs     # 比对脚本猫远程版本，落后则 PUT 更新（Key 自动读取，不入库）
 ```
+
+## 自动发布与版本管理
+
+- 仓库已配置脚本猫 Webhook：`Payload URL` 为 `https://scriptcat.org/api/v2/webhook/177553`，`Content-Type: application/json`，仅监听 `push`；Secret 只存在仓库 Settings，不入库。
+- 脚本猫侧若要走仓库同步，绑定「同步地址」必须填 raw 直链 `https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js`，不能填仓库首页。
+- 手动补发：递增 `VERSION` 与 `build/engine.js` 顶部的 `@version` 后重建脚本，执行 `node tools/scriptcat-sync.mjs`；凭据优先读环境变量 `SCRIPT_CAT_KEY`，未设置时从 `game-localization` Skill 发布文档读取，绝不写进 `.user.js` 或入库文件。
 
 > `tools/crawl.mjs` 与 `tools/ab_check.mjs` 依赖本地 `playwright-core` 与 Microsoft Edge，`npm install --no-save playwright-core` 即可。
 

@@ -75,8 +75,16 @@
 | `pokefan-zh-missing-extractor.user.js` | 登录后漏翻提取器 v1.0.0 | `9f4f30b7f76d59779b423d6a06f25f36` |
 | `dict/zh.json` | 3,227 条完整词典 | `0bb62afa2ea10459eed4f99584d52224` |
 | `glossary.md` | 术语表 | `6dce352ef8fd0a18d15baed43f217abc` |
-| `MIRROR.md5` | 40 文件镜像基线（不入库） | — |
-| `report/crawl.json` + `report/screenshots/` | 21 屏爬屏证据（不入库） | — |
+| `MIRROR.md5` | 40 文件镜像基线 | — |
+| `report/crawl.json` + `report/screenshots/` | 21 屏爬屏证据（截图不入库） | — |
+
+### 发布渠道（2026-12-23）
+
+- GitHub：`https://github.com/LinLei0102/pokefan-zh`（public / main，根目录脚本直链 `https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js`）
+- 脚本猫：`https://scriptcat.org/script-show-page/9814`，脚本 ID `9814`，v1.1.3，API 首次创建后 `/api/v2/scripts/9814` 校验版本一致
+- Webhook：`https://scriptcat.org/api/v2/webhook/177553`，`application/json`，仅 `push`，ping 200 OK；Secret 仅存仓库 Settings，未入库
+- 自动补发：`tools/scriptcat-sync.mjs`（从 Skill 发布文档读 Key 并比对远程版本；本机实测「已是 v1.1.3，跳过」）
+- `@icon`：`https://pokefan.app/icons/icon-192.png`（实测 HTTP 200 `image/png`）；脚本猫商店 `/icon` 转存仍为 404，安装时脚本管理器直接读取外链图标
 
 ## 反馈与维护台账
 
