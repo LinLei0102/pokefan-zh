@@ -299,8 +299,13 @@
       const m = ns.match(PH_TPL[i].re);
       if (m) {
         if (m.slice(1).some(x => !x)) continue;
-        // 捕获组是玩家名（用户数据，允许保留任意文字），模板译文本身已保证无假名
-        return ns.replace(PH_TPL[i].re, PH_TPL[i].tpl);
+        // 捕获组优先按词典精确翻译已知专名（卡牌/魔物/NPC）；
+        // 未命中的视为玩家自建名，原样保留（符合术语表「绝对保留原文」）
+        const groups = m.slice(1).map(x => {
+          const hit = exactLookup(x);
+          return hit !== null ? hit : x;
+        });
+        return PH_TPL[i].tpl.replace(/\$(\d+)/g, (_, n) => groups[+n - 1]);
       }
     }
     // 2. 数字交错

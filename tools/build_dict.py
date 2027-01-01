@@ -64,6 +64,18 @@ if not hard:
     final = {x['ja']: merged[str(x['i'])] for x in src}
     # 追加人工修订表中的派生条目（外观部件名等，未在静态字面量中单独出现）
     final.update(fix)
+    # 追加新版本卡牌系统译表（静态新增词条 + 效果拼接模板），不允许覆盖既有译法
+    cg_path = os.path.join(OUT, 'card_game.json')
+    if os.path.exists(cg_path):
+        cg = json.load(open(cg_path, encoding='utf-8'))
+        for ja, zh in cg.items():
+            if ja in final and final[ja] != zh:
+                raise SystemExit(f'card_game conflict: {ja!r} existing={final[ja]!r} new={zh!r}')
+            if KANA.search(zh):
+                raise SystemExit(f'card_game kana residue: {ja!r} -> {zh!r}')
+            if ja.count('\n') != zh.count('\n'):
+                raise SystemExit(f'card_game newline mismatch: {ja!r} -> {zh!r}')
+            final[ja] = zh
     # 额外插入绝对不译的路径与代码 token 自身映射，避免误伤
     final['/game/images/fishes/ギンレイブナ.webp'] = '/game/images/fishes/ギンレイブナ.webp'
     json.dump(final, open(os.path.join(OUT, 'zh.json'), 'w', encoding='utf-8'),
