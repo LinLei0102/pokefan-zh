@@ -15,7 +15,7 @@
 
 ## 发布与安装地址
 
-- **脚本猫商店**：https://scriptcat.org/script-show-page/9814 （脚本 ID `9814`，线上 v1.1.3；本地 v1.2.0 推送后由 Webhook 自动同步）
+- **脚本猫商店**：https://scriptcat.org/script-show-page/9814 （脚本 ID `9814`，线上 v1.2.0，GitHub push 后由 Webhook 自动同步）
 - **GitHub 仓库**：https://github.com/LinLei0102/pokefan-zh
 - **免商店 raw 直装**：https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js
 

@@ -8,7 +8,7 @@
 - 选定路线：**O 运行时覆盖层（油猴脚本）**。无 i18n/语言系统（`i18n`/`locales` 命中 0，`Locale` 均为 `toLocaleString`）、无源码与构建链、162 个 `/api/*` 中账号态接口 401、进度存服务端；因此无可控的游戏设置面板，语言入口走脚本管理器菜单 + 快捷键
 - 成品：`pokefan-zh.user.js`，MD5 `deee86283904c6c2496edf2be713af43`，258,687 字节；配套提取器 `pokefan-zh-missing-extractor.user.js`（MD5 `9f4f30b7f76d59779b423d6a06f25f36`）；`@icon` 为 `https://pokefan.app/icons/icon-192.png`（实测 `Content-Type: image/png`）
 - 残局存档：**不适用**（服务端托管网游，无法导出/交付存档文件），替代证据见下方「验证结果」
-- 发布状态：2026-12-23 已发布至脚本猫 9814 与 GitHub；2027-01-01 卡牌系统跟版为本地构建，尚未 push，推送后 Webhook 自动同步商店
+- 发布状态：2026-12-23 发布至脚本猫 9814 与 GitHub；2027-01-01 卡牌系统跟版 v1.2.0 已 push 至 GitHub main（`903ddb8`），Webhook 自动同步脚本猫商店至 v1.2.0
 
 ## 覆盖数据
 
@@ -81,9 +81,9 @@
 ### 发布渠道（2026-12-23）
 
 - GitHub：`https://github.com/LinLei0102/pokefan-zh`（public / main，根目录脚本直链 `https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js`）
-- 脚本猫：`https://scriptcat.org/script-show-page/9814`，脚本 ID `9814`，v1.1.3，API 首次创建后 `/api/v2/scripts/9814` 校验版本一致
+- 脚本猫：`https://scriptcat.org/script-show-page/9814`，脚本 ID `9814`，v1.2.0，商店页 HTTP 200，`/api/v2/scripts/9814` 版本一致（v1.1.3 → v1.2.0 由 GitHub Webhook 自动同步）
 - Webhook：`https://scriptcat.org/api/v2/webhook/177553`，`application/json`，仅 `push`，ping 200 OK；Secret 仅存仓库 Settings，未入库
-- 自动补发：`tools/scriptcat-sync.mjs`（从 Skill 发布文档读 Key 并比对远程版本；本机实测「已是 v1.1.3，跳过」）
+- 自动补发：`tools/scriptcat-sync.mjs`（从 Skill 发布文档读 Key 并比对远程版本；本机实测「已是 v1.2.0，跳过」）
 - `@icon`：`https://pokefan.app/icons/icon-192.png`（实测 HTTP 200 `image/png`）；脚本猫商店 `/icon` 转存仍为 404，安装时脚本管理器直接读取外链图标
 
 ## 反馈与维护台账
@@ -103,4 +103,4 @@
 | 2026-12-23 | 嫩叶系列装备名、`攻撃魔力+4%`、伙伴强度说明未译 | 服务端下发装备名与拆行说明不在静态词典；`phrasePass` 无替换时仍返回原串截断了后续子串兜底 | `phrasePass` 无命中返回 null；补 12 件嫩叶装备名与拆行强度说明；升级 v1.1.1 | 38 条静态用例 | 38/38 PASS + 21 屏爬屏 + A/B 全通过 | 已纳入验收 |
 | 2026-12-23 | 钓鱼老师阿元「……おめえ, さっきからお…」打字机失灵，整句出完才翻 | 前缀索引要求首字为假名/汉字，以 `……` 开头的台词全被排除；归一化不处理 `、`↔`, ` 与 `……`↔`......`，服务端半角标点变体连精确匹配也失配 | 归一化统一 `…+`/`\.{3,}`/`、,`，剥除前导标点后再判定首字与建立前缀索引；整句归一化精确命中；升级 v1.1.2 | 前导省略号 25 帧逐帧回归 + 36 条静态用例 | 第 5 帧起中文逐字同步、全程假名 0 + 21 屏爬屏 + A/B 0 pageerror | 已纳入验收 |
 | 2026-12-23 | 服务端装备 `わかばのロッド` 原文 | 装备名不在静态 bundle 中，且子串兜底禁止 `の` 残留假名，无法靠部件拼出 | 按词典既有 `ロッド`→「魔杖」定译补 `わかばのロッド`→「嫩叶魔杖」（与 `わかばのつえ`「嫩叶法杖」区分）；升级 v1.1.3 | 38 条静态用例 | 38/38 PASS + 21 屏爬屏 + A/B 全通过 | 已纳入验收 |
-| 2027-01-01 | 上游上线卡牌对战系统（群友截图反馈） | 主页面 chunk 更换为新 hash，新增 465 条静态日文串（100 魔物、31 技能、卡组/卡套/排位/教学）与动态效果拼接 | 重抓镜像至 42 文件并更新 `MIRROR.md5`；新增 `dict/card_game.json`（465 静态 + 59 效果模板）与 `tools/make_card_dict.py`；`PH_TPL` 捕获组对已知专名做精确查表翻译（玩家自建名仍原样保留）；升级 v1.2.0 | 53 条静态用例 + 522 条卡牌词典全量假名扫描 | 53/53 PASS、卡牌词典假名残留 0、21 屏爬屏残留 0 / 0 pageerror、A/B 绿 | 本地跟版，未 push |
+| 2027-01-01 | 上游上线卡牌对战系统（群友截图反馈） | 主页面 chunk 更换为新 hash，新增 465 条静态日文串（100 魔物、31 技能、卡组/卡套/排位/教学）与动态效果拼接 | 重抓镜像至 42 文件并更新 `MIRROR.md5`；新增 `dict/card_game.json`（465 静态 + 59 效果模板）与 `tools/make_card_dict.py`；`PH_TPL` 捕获组对已知专名做精确查表翻译（玩家自建名仍原样保留）；升级 v1.2.0 | 53 条静态用例 + 522 条卡牌词典全量假名扫描 | 53/53 PASS、卡牌词典假名残留 0、21 屏爬屏残留 0 / 0 pageerror、A/B 绿 | 已 push 并同步商店 v1.2.0 |
