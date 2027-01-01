@@ -516,6 +516,48 @@ OUT['HPを3回復'] = '恢复3点HP'
 OUT['3ダメージ'] = '3点伤害'
 OUT['カードを3枚引く'] = '抽3张卡牌'
 OUT['MPが3足りない'] = 'MP不足3'
+
+# 能力标签（bundle h/u 映射；独立 badge 与说明前缀）
+TAGS = {
+ '登場': '登场', '遺言': '遗言', '継続': '持续', '進化時': '进化时', '共鳴': '共鸣',
+ '速攻': '速攻', '突進': '突进', '守護': '守护', '成長': '成长',
+ 'モンスター': '怪兽', 'スキル': '技能', '置物': '摆件',
+}
+for ja, zh in TAGS.items():
+    OUT[ja] = zh
+
+# KEYWORD 效果：`{who}に{速攻|突進|守護}をつける/を与ける`（线上两版动词并存）
+KEYWORDS = {'速攻': '速攻', '突進': '突进', '守護': '守护'}
+for ja, zh in WHO.items():
+    for kw_ja, kw_zh in KEYWORDS.items():
+        for verb in ['をつける', 'を与ける']:
+            OUT[f'{ja}に{kw_ja}{verb}'] = f'赋予{zh}{kw_zh}'
+    # BUFF 效果：`{who}の攻撃力＋3` / `HP－2` / 双属性组合
+    for stat_ja, stat_zh in [('攻撃力', '攻击力'), ('HP', 'HP')]:
+        for sign in ['＋', '－']:
+            OUT[f'{ja}の{stat_ja}{sign}3'] = f'{zh}{stat_zh}{sign}3'
+    OUT[f'{ja}の攻撃力＋3、HP＋3'] = f'{zh}攻击力＋3、HP＋3'
+    OUT[f'{ja}の攻撃力＋3、HP－3'] = f'{zh}攻击力＋3、HP－3'
+    OUT[f'{ja}の攻撃力－3、HP＋3'] = f'{zh}攻击力－3、HP＋3'
+    OUT[f'{ja}の攻撃力－3、HP－3'] = f'{zh}攻击力－3、HP－3'
+
+# 无目标简写（效果函数 t=True 与卡面缩略 S 分支）
+for kw_ja, kw_zh in KEYWORDS.items():
+    for verb in ['をつける', 'を与ける']:
+        OUT[f'{kw_ja}{verb}'] = f'赋予{kw_zh}'
+for stat_ja, stat_zh in [('攻撃力', '攻击力'), ('HP', 'HP')]:
+    for sign in ['＋', '－']:
+        OUT[f'{stat_ja}{sign}3'] = f'{stat_zh}{sign}3'
+OUT['攻撃力＋3、HP＋3'] = '攻击力＋3、HP＋3'
+OUT['攻撃力＋3、HP－3'] = '攻击力＋3、HP－3'
+OUT['攻撃力－3、HP＋3'] = '攻击力－3、HP＋3'
+OUT['攻撃力－3、HP－3'] = '攻击力－3、HP－3'
+OUT['全体3ダメージ'] = '对全体造成3点伤害'
+OUT['HP3回復'] = '恢复3点HP'
+OUT['3枚引く'] = '抽3张'
+OUT['攻撃不可'] = '无法攻击'
+OUT['{name}を1体出す'] = '召唤1只{name}'
+OUT['{name}を出す'] = '打出{name}'
 # 含动态名称/数量的拼接模板（引擎 {name}/{count} 泛化）
 OUT['デッキ「{name}」を保存しました'] = '卡组「{name}」已保存'
 OUT['デッキ「{name}」を消しますか？\nカードはなくなりません。'] = '要删除卡组「{name}」吗？\n卡牌不会消失。'

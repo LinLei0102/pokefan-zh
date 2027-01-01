@@ -103,7 +103,8 @@
 
   // 子串短语兜底：服务端下发的「已知词 + 数量 / 动态值」拼接串
   // 仅收长度 >=3 的词条与少量经过核对的安全两字短词；按长词优先单次扫描替换
-  const SAFE_SHORT = new Set(['残り', '期限', '報酬', '宿屋', '時間', '魚を', '入手', '効果', '出現', '変更', '合成', '図鑑', '称号', '炎の', '秒）', '分）', '個）', '回）', '本）']);
+  const SAFE_SHORT = new Set(['残り', '期限', '報酬', '宿屋', '時間', '魚を', '入手', '効果', '出現', '変更', '合成', '図鑑', '称号', '炎の', '秒）', '分）', '個）', '回）', '本）',
+    '登場', '遺言', '継続', '進化時', '共鳴', '速攻', '突進', '守護', '成長']);
   const SUB_KEYS = Object.keys(DICT)
     .filter(k => (k.length >= 3 || SAFE_SHORT.has(k)) && CJK_OR_KANA.test(k))
     .sort((a, b) => b.length - a.length);
@@ -268,6 +269,33 @@
     return out;
   }
 
+  // 卡牌多效果逐段翻译：按「、/。」切分，要求每段都完整命中精确词典或数字模板
+  function matchEffectSeg(seg) {
+    const hit = exactLookup(seg);
+    if (hit !== null) return hit;
+    for (let i = 0; i < TPL.length; i++) {
+      if (TPL[i].re.test(seg)) {
+        const out = seg.replace(TPL[i].re, TPL[i].tpl);
+        if (clean(out)) return out;
+      }
+    }
+    return null;
+  }
+  function effectListPass(s) {
+    if (!/[、。]/.test(s)) return null;
+    const parts = s.split(/([、。])/);
+    let out = '', n = 0;
+    for (const p of parts) {
+      if (p === '、' || p === '。') { out += p === '、' ? '，' : '。'; continue; }
+      if (!p.trim()) { out += p; continue; }
+      const t = matchEffectSeg(p.trim());
+      if (t === null) return null;
+      out += t;
+      n++;
+    }
+    return n >= 2 && clean(out) ? out : null;
+  }
+
   function trString(s) {
     if (typeof s !== 'string' || s.length === 0) return s;
     if (!CJK_OR_KANA.test(s)) {
@@ -293,6 +321,10 @@
         if (clean(out)) return out;
       }
     }
+    // 1b2. 卡牌多效果拼接（「AにNダメージ、次のターン攻撃できない」等）：
+    // 每段都必须由精确词典或数字模板无假名译出，否则放弃，避免误伤普通对话
+    const list = effectListPass(s);
+    if (list !== null) return list;
     // 1c. 占位符模板（服务端已填值的 {name} / {count} 对话）
     const ns = normPunct(s);
     for (let i = 0; i < PH_TPL.length; i++) {

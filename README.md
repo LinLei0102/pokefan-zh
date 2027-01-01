@@ -8,20 +8,20 @@
 
 - 依据：https://pokefan.app/ ，静态全量镜像抓取日期 2026-12-22、卡牌系统跟版更新 2027-01-01（`site/` + `MIRROR.md5`，不入库）
 - 选定路线：**O 运行时覆盖层**（无 i18n、无源码与构建链、账号态接口 401、进度存服务端）
-- 成品：`pokefan-zh.user.js`（v1.2.0，单文件自包含，约 252 KB，无外部请求，MD5 `deee86283904c6c2496edf2be713af43`）
+- 成品：`pokefan-zh.user.js`（v1.2.1，单文件自包含，约 269 KB，无外部请求，MD5 `3f5222121099e41a29904259ee4aaaf6`）
 - 配套：`pokefan-zh-missing-extractor.user.js`（漏翻提取器，用于登录后收集服务端下发文案）
-- 词典：`dict/zh.json`（3,751 条，MD5 `94a6e96331d21e1c789f745077f5c795`）；卡牌系统增量定译见 `dict/card_game.json`
+- 词典：`dict/zh.json`（3,948 条，MD5 `1d9b40fbf4511fc1e8319a774c3ecc7c`）；卡牌系统增量定译见 `dict/card_game.json`（723 条）
 - 术语表：`glossary.md`；方案：`docs/汉化方案.md`；验收：`report/acceptance.md`
 
 ## 发布与安装地址
 
-- **脚本猫商店**：https://scriptcat.org/script-show-page/9814 （脚本 ID `9814`，线上 v1.2.0，GitHub push 后由 Webhook 自动同步）
+- **脚本猫商店**：https://scriptcat.org/script-show-page/9814 （脚本 ID `9814`，线上 v1.2.1，GitHub push 后由 Webhook 自动同步）
 - **GitHub 仓库**：https://github.com/LinLei0102/pokefan-zh
 - **免商店 raw 直装**：https://raw.githubusercontent.com/LinLei0102/pokefan-zh/main/pokefan-zh.user.js
 
-## v1.2.0 卡牌系统跟版（2027-01-01）
+## v1.2.0 / v1.2.1 卡牌系统跟版（2027-01-01）
 
-上游上线了卡牌对战系统（新 chunk `page-c9539a07f9b60d7f.js` 等，游戏侧 `Ver 1.2.1`）。本次本地跟版新增 465 条静态日文串 + 59 条效果拼接模板，覆盖：卡牌屋卡尔塔、卡组/卡包/卡套/碎片、练习教学与回合规则、100 只新魔物音译、31 个技能与 4 种置物、NPC 对战/自由对战/房间对战/排位赛及动态伤害/治疗/抽牌/粉碎文案。占位符模板现会自动翻译已知卡牌专名，玩家自建卡组名仍原样保留。
+上游上线了卡牌对战系统（新 chunk `page-c9539a07f9b60d7f.js` 等，游戏侧 `Ver 1.2.1`）。本次本地跟版新增 465 条静态日文串 + 59 条效果拼接模板，覆盖：卡牌屋卡尔塔、卡组/卡包/卡套/碎片、练习教学与回合规则、100 只新魔物音译、31 个技能与 4 种置物、NPC 对战/自由对战/房间对战/排位赛及动态伤害/治疗/抽牌/粉碎文案。占位符模板现会自动翻译已知卡牌专名，玩家自建卡组名仍原样保留。v1.2.1 按截图漏翻补齐能力标签独立词条与效果模板全家族（能力赋予、属性增减、召唤、卡面简写），引擎新增多效果逐段翻译，覆盖「Aに1ダメージ、次のターン攻撃できない」等逗号拼接文案。
 
 ## 安装
 
